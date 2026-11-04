@@ -13,53 +13,52 @@ and integrations on your own machine: a daemon (`hybridd`), a command line (`hy`
 
 ## Status
 
-**The source code is coming soon.** Hybrid OS will be open source under the MIT license; this repository holds only
-this README until the code is published here.
+**The source code is coming soon.** Hybrid OS will be open source under the MIT license; until the code is
+published here, this repository holds this README and prebuilt binaries in
+[Releases](https://github.com/coodyapp/hybrid-os/releases).
 
 | Platform | Status |
 |---|---|
-| macOS | Developed and tested here |
+| macOS (Apple Silicon) | Prebuilt binaries via Homebrew |
+| macOS (Intel) | Planned |
 | Linux | Planned (not validated yet) |
 | Windows | Planned (not supported yet) |
 
-## Install (step by step)
+## Install with Homebrew (macOS, Apple Silicon)
 
-These steps apply once the source code is published in this repository.
+```bash
+brew install coodyapp/tap/hybrid-os
+```
+
+That installs the three binaries: the daemon `hybridd`, the command line `hy` and the terminal UI `hyt`. Then:
+
+```bash
+hy doctor          # check your environment
+hy daemon start    # start the daemon
+hyt                # open the terminal UI
+```
+
+To stop the daemon, run `hy daemon stop` (or press `X` on the TUI Dashboard).
+
+Update with `brew upgrade hybrid-os`; remove with `brew uninstall hybrid-os`.
+
+## Build from source (once the code is published)
 
 1. Install the prerequisites: [Rust](https://www.rust-lang.org/tools/install) 1.85 or newer and Git.
-2. Get the code:
+2. Get the code and build the three binaries:
 
    ```bash
    git clone https://github.com/coodyapp/hybrid-os.git
    cd hybrid-os
-   ```
-
-3. Build the three binaries:
-
-   ```bash
    cargo build --release
    ```
 
-4. Put `target/release/hy`, `target/release/hybridd` and `target/release/hyt` on your `PATH` (keep them in the same
+3. Put `target/release/hy`, `target/release/hybridd` and `target/release/hyt` on your `PATH` (keep them in the same
    folder, so `hy` and `hyt` can find `hybridd`).
-5. Check your environment and start the daemon:
-
-   ```bash
-   hy doctor
-   hy daemon start
-   ```
-
-6. Open the terminal UI:
-
-   ```bash
-   hyt
-   ```
-
-To stop the daemon, run `hy daemon stop` (or press `X` on the TUI Dashboard).
 
 ## License
 
-MIT (the license file ships with the source code).
+MIT (the license file ships in each release archive and with the source code).
 
 ---
 
