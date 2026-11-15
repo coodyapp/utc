@@ -1,9 +1,9 @@
-# Hybrid OS
+# Hybrid
 
-A local-first, federated **Personal AI Control Plane** written in Rust. It coordinates projects, workspaces, agents
-and integrations on your own machine: a daemon (`hybridd`), a command line (`hy`) and a terminal UI (`hyt`).
+A local-first control plane for your projects, experiments and coding agents, written in Rust and living in the
+terminal: a daemon (`hybridd`), a command line (`hy`) and a terminal UI (`hyt`).
 
-**Website:** <https://hyos.coody.app>
+**Website:** <https://hybrid.coody.app> · **Manual:** <https://hybrid.coody.app/manual/>
 
 > [!WARNING]
 > **Experimental Software — Use at Your Own Risk**
@@ -11,26 +11,32 @@ and integrations on your own machine: a daemon (`hybridd`), a command line (`hy`
 > This software is in a very early stage of development. Features may be incomplete, unstable, or subject to
 > breaking changes. Install only if you understand the risks and want to experiment.
 
+Until 0.41.0 the project was called **Hybrid OS** (this repository was `coodyapp/hybrid-os`; the old address
+redirects here).
+
 ## Status
 
-**The source code is coming soon.** Hybrid OS will be open source under the MIT license; until the code is
-published here, this repository holds this README and prebuilt binaries in
-[Releases](https://github.com/coodyapp/hybrid-os/releases).
+**The source code is coming soon.** Hybrid will be open source under the MIT license; until the code is published
+here, this repository holds this README and prebuilt binaries in
+[Releases](https://github.com/coodyapp/hybrid/releases).
 
 | Platform | Status |
 |---|---|
-| macOS (Apple Silicon) | Prebuilt binaries via Homebrew |
-| macOS (Intel) | Planned |
-| Linux | Planned (not validated yet) |
-| Windows | Planned (not supported yet) |
+| [Omarchy](https://omarchy.org) (Linux x86_64 and arm64) | Prebuilt binaries, the only supported platform for now |
+| Other Linux distributions | Roadmap (the installer stops unless you opt in at your own risk) |
+| macOS | Roadmap (the Homebrew tap is frozen at 0.41.0) |
+| Windows | Roadmap |
+| Desktop app | Roadmap |
 
-## Install with Homebrew (macOS, Apple Silicon)
+## Install (Omarchy)
 
 ```bash
-brew install coodyapp/tap/hybrid-os
+curl -fsSL https://hybrid.coody.app/install.sh | sh
 ```
 
-That installs the three binaries: the daemon `hybridd`, the command line `hy` and the terminal UI `hyt`. Then:
+The script downloads the release for your machine, checks it against its `.sha256` file and puts `hybridd`, `hy`
+and `hyt` in `~/.local/bin`. No sudo, no shell profile edits, nothing is started. Read it first if you like: it is
+short and it is the whole installer. Then:
 
 ```bash
 hy doctor          # check your environment
@@ -38,23 +44,22 @@ hy daemon start    # start the daemon
 hyt                # open the terminal UI
 ```
 
-To stop the daemon, run `hy daemon stop` (or press `X` on the TUI Dashboard).
+To stop the daemon, run `hy daemon stop` (or press `X` on the Dashboard of `hyt`).
 
-Update with `brew upgrade hybrid-os`; remove with `brew uninstall hybrid-os`.
+Update by running the same command again, then `hy daemon stop && hy daemon start`.
 
-## Build from source (once the code is published)
+**Coming from Hybrid OS (0.41.0 or older).** Nothing is lost: the first time the new `hy`, `hyt` or `hybridd`
+starts, the `hybrid-os` folders (config, data, state, cache) are moved to `hybrid`. If the old daemon is still
+running, `hy daemon stop` stops it and moves the folders.
 
-1. Install the prerequisites: [Rust](https://www.rust-lang.org/tools/install) 1.85 or newer and Git.
-2. Get the code and build the three binaries:
+## Roadmap
 
-   ```bash
-   git clone https://github.com/coodyapp/hybrid-os.git
-   cd hybrid-os
-   cargo build --release
-   ```
-
-3. Put `target/release/hy`, `target/release/hybridd` and `target/release/hyt` on your `PATH` (keep them in the same
-   folder, so `hy` and `hyt` can find `hybridd`).
+- Validation on more Omarchy machines, and fixes from it.
+- A verified sandbox for supervised agent Runs on Linux (today a Run on Linux needs the explicit unsandboxed
+  opt-ins; sessions and tasks over tmux do not depend on it).
+- Other platforms: other Linux distributions, macOS, Windows.
+- The Desktop app.
+- Publishing the source code.
 
 ## License
 
@@ -62,4 +67,4 @@ MIT (the license file ships in each release archive and with the source code).
 
 ---
 
-Powered by [Coody](https://coody.app/?utm_source=hyos&utm_medium=powered_by)
+Powered by [Coody](https://coody.app/?utm_source=hybrid&utm_medium=powered_by)
